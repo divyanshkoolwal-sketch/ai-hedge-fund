@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Run Pipeline{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Run Pipeline</h2>
+    <div class="subtitle">Trigger the AI analysis and trading pipeline</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <!-- Input form -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Pipeline Configuration</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Symbols (press Enter or comma to add)</label>
+      <div class="pill-container" id="pillContainer" onclick="document.getElementById('symbolInput').focus()">
+        <input type="text" class="pill-input" id="symbolInput" placeholder="Type a symbol...">
+      </div>
+    </div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+      <span class="text-muted" style="font-size: 0.75rem;">Quick add:</span>
+      <button class="btn btn-sm" onclick="addQuickSymbols(['AAPL','MSFT','GOOGL','NVDA','AMZN'])">FAANG+</button>
+      <button class="btn btn-sm" onclick="addQuickSymbols(['SPY','QQQ','IWM'])">ETFs</button>
+    </div>
+    <button class="btn btn-primary" id="runBtn" onclick="startPipeline()">
+      <span>&#9654;</span> Run Pipeline
+    </button>
+  </div>
+
+  <!-- Progress / status -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Status</span>
+      <span id="pipelineStatus" class="badge badge-neutral">Idle</span>
+    </div>
+    <div id="progressSection" style="display: none;">
+      <div style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+        <span class="text-muted">Processing:</span>
+        <span id="currentSymbol" style="font-family: var(--font-mono); font-weight: 700;"></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);" id="progressText">0%</div>
+    </div>
+    <div id="idleMessage">
+      <div class="empty-state">
+        <div class="empty-icon">&#9654;</div>
+        <div class="empty-text">Add symbols and click Run to start the pipeline</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Auto-scheduler -->
+<div class="card" style="margin-top: 1.5rem;">
+  <div class="card-header">
+    <span class="card-title">Auto-Scheduler</span>
+    <span id="schedulerStatus" class="badge badge-neutral">Off</span>
+  </div>
+  <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+    Automatically run the pipeline at a fixed interval to build up data over time.
+  </p>
+  <div style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+    <div class="form-group" style="margin-bottom: 0;">
+      <label class="form-label">Interval (minutes)</label>
+      <select class="form-select" id="scheduleInterval" style="width: 160px;">
+        <option value="5">Every 5 min</option>
+        <option value="15">Every 15 min</option>
+        <option value="30">Every 30 min</option>
+        <option value="60" selected>Every 1 hour</option>
+        <option value="120">Every 2 hours</option>
+        <option value="360">Every 6 hours</option>
+        <option value="720">Every 12 hours</option>
+        <option value="1440">Every 24 hours</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="scheduleStartBtn" onclick="toggleScheduler()">
+      Start Auto-Run
+    </button>
+  </div>
+  <div id="schedulerInfo" style="display: none; margin-top: 1rem; padding: 0.75rem; background: var(--bg-input); border-radius: var(--radius-sm); font-size: 0.8rem;">
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <div><span class="text-muted">Symbols:</span> <span id="schedSymbols" style="font-family: var(--font-mono);"></span></div>
+      <div><span class="text-muted">Total runs:</span> <span id="schedTotalRuns" style="font-family: var(--font-mono);">0</span></div>
+      <div><span class="text-muted">Last run:</span> <span id="schedLastRun" style="font-family: var(--font-mono);">--</span></div>
+      <div><span class="text-muted">Next run:</span> <span id="schedNextRun" style="font-family: var(--font-mono);">--</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="resultsSection" style="display: none; margin-top: 1.5rem;">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Pipeline Results</span>
+    </div>
+    <div id="resultsContainer"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/run.js') }}"></script>
+{% endblock %}

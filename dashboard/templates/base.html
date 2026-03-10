@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard{% endblock %} - AI Hedge Fund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <h1>AI Hedge Fund</h1>
+      <span>v1.0 paper</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li>
+        <a href="/" class="{% if active_page == 'dashboard' %}active{% endif %}">
+          <span class="nav-icon">&#9632;</span>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="/trades" class="{% if active_page == 'trades' %}active{% endif %}">
+          <span class="nav-icon">&#8644;</span>
+          <span>Trades</span>
+        </a>
+      </li>
+      <li>
+        <a href="/run" class="{% if active_page == 'run' %}active{% endif %}">
+          <span class="nav-icon">&#9654;</span>
+          <span>Run Pipeline</span>
+        </a>
+      </li>
+      <li>
+        <a href="/settings" class="{% if active_page == 'settings' %}active{% endif %}">
+          <span class="nav-icon">&#9881;</span>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+
+    {% if symbols %}
+    <div class="sidebar-section">Symbols</div>
+    <ul class="sidebar-symbols">
+      {% for sym in symbols %}
+      <li><a href="/analysis/{{ sym }}">{{ sym }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Portfolio Dashboard</h2>
+    <div class="subtitle">Real-time overview of your AI hedge fund</div>
+  </div>
+  <div class="header-actions">
+    <span id="lastUpdate" class="text-muted" style="font-size: 0.75rem; font-family: var(--font-mono);"></span>
+    <button class="btn btn-sm" onclick="refreshDashboard()">Refresh</button>
+  </div>
+</div>
+
+<!-- Summary cards -->
+<div class="stats-grid" id="statsGrid">
+  <div class="stat-card">
+    <div class="stat-label">Total Equity</div>
+    <div class="stat-value" id="statEquity">--</div>
+    <div class="stat-change" id="statEquityChange"></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Cash Available</div>
+    <div class="stat-value" id="statCash">--</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Open Positions</div>
+    <div class="stat-value" id="statPositions">--</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Unrealized P&L</div>
+    <div class="stat-value" id="statPL">--</div>
+  </div>
+</div>
+
+<!-- Equity curve + Heatmap -->
+<div class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Equity Curve</span>
+    </div>
+    <div class="chart-container">
+      <canvas id="equityChart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Signal Heatmap</span>
+    </div>
+    <div id="heatmapContainer"></div>
+  </div>
+</div>
+
+<!-- Positions + Recent trades -->
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Open Positions</span>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Qty</th>
+            <th>Avg Entry</th>
+            <th>Current</th>
+            <th>P&L</th>
+            <th>P&L %</th>
+          </tr>
+        </thead>
+        <tbody id="positionsBody">
+          <tr><td colspan="6" class="text-muted" style="text-align:center;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Recent Trades</span>
+      <a href="/trades" class="btn btn-sm">View All</a>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Side</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="tradesBody">
+          <tr><td colspan="5" class="text-muted" style="text-align:center;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

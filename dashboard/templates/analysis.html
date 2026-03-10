@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ symbol }} Analysis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>{{ symbol }} <span class="text-muted" style="font-weight:400;">Analysis</span></h2>
+    <div class="subtitle">Agent signals and confidence breakdown</div>
+  </div>
+  <div class="header-actions">
+    <a href="/" class="btn btn-sm">Back to Dashboard</a>
+  </div>
+</div>
+
+<!-- Agent cards grid -->
+<div class="grid-3" id="agentCardsGrid">
+  <div class="empty-state" style="grid-column: 1 / -1;">
+    <div class="spinner"></div>
+    <div class="empty-text" style="margin-top: 1rem;">Loading agent signals...</div>
+  </div>
+</div>
+
+<!-- Signal history chart -->
+<div class="card" style="margin-bottom: 1.5rem;">
+  <div class="card-header">
+    <span class="card-title">Signal History</span>
+  </div>
+  <div class="chart-container">
+    <canvas id="signalHistoryChart"></canvas>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const ANALYSIS_SYMBOL = "{{ symbol }}";
+</script>
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}

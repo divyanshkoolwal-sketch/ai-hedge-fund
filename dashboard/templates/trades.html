@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Trades{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Trade History</h2>
+    <div class="subtitle">All executed trades and order status</div>
+  </div>
+</div>
+
+<!-- Summary row -->
+<div class="stats-grid" id="tradeSummary">
+  <div class="stat-card">
+    <div class="stat-label">Total Trades</div>
+    <div class="stat-value" id="totalTrades">--</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Buy Orders</div>
+    <div class="stat-value text-bullish" id="totalBuys">--</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Sell Orders</div>
+    <div class="stat-value text-bearish" id="totalSells">--</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Filled</div>
+    <div class="stat-value text-accent" id="totalFilled">--</div>
+  </div>
+</div>
+
+<!-- Filter bar -->
+<div class="filter-bar">
+  <select class="form-select" id="filterSymbol">
+    <option value="">All Symbols</option>
+  </select>
+  <select class="form-select" id="filterSide">
+    <option value="">All Sides</option>
+    <option value="buy">Buy</option>
+    <option value="sell">Sell</option>
+  </select>
+  <button class="btn btn-sm btn-primary" onclick="applyFilters()">Apply</button>
+</div>
+
+<!-- Trade frequency chart -->
+<div class="card" style="margin-bottom: 1.5rem;">
+  <div class="card-header">
+    <span class="card-title">Trade Frequency</span>
+  </div>
+  <div class="chart-container-sm">
+    <canvas id="tradeFreqChart"></canvas>
+  </div>
+</div>
+
+<!-- Trade log table -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Trade Log</span>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Run</th>
+          <th>Symbol</th>
+          <th>Side</th>
+          <th>Qty</th>
+          <th>Type</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="tradeLogBody">
+        <tr><td colspan="9" class="text-muted" style="text-align:center;">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/trades.js') }}"></script>
+{% endblock %}

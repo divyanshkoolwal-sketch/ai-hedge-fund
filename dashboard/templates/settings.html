@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Settings</h2>
+    <div class="subtitle">System configuration (read-only)</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <!-- API Keys -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">API Keys</span>
+    </div>
+    <table class="settings-table">
+      <tbody id="apiKeysTable">
+        <tr><td colspan="2" class="text-muted" style="text-align:center;">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Risk Parameters -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Risk Parameters</span>
+    </div>
+    <table class="settings-table">
+      <tbody id="riskParamsTable">
+        <tr><td colspan="2" class="text-muted" style="text-align:center;">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+  <div class="card-header">
+    <span class="card-title">System</span>
+  </div>
+  <table class="settings-table">
+    <tbody id="systemTable">
+      <tr><td colspan="2" class="text-muted" style="text-align:center;">Loading...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const data = await api('/api/settings');
+
+      document.getElementById('apiKeysTable').innerHTML = `
+        <tr><td>Alpaca API Key</td><td>${esc(data.alpaca_api_key)}</td></tr>
+        <tr><td>Alpaca Secret</td><td>${esc(data.alpaca_secret_key)}</td></tr>
+        <tr><td>Alpaca URL</td><td>${esc(data.alpaca_base_url)}</td></tr>
+        <tr><td>Anthropic Key</td><td>${esc(data.anthropic_api_key)}</td></tr>
+        <tr><td>FMP Key</td><td>${esc(data.fmp_api_key || 'Not set')}</td></tr>
+      `;
+
+      document.getElementById('riskParamsTable').innerHTML = `
+        <tr><td>Max Position %</td><td>${(data.max_position_pct * 100).toFixed(1)}%</td></tr>
+        <tr><td>Max Portfolio Risk</td><td>${(data.max_portfolio_risk * 100).toFixed(1)}%</td></tr>
+      `;
+
+      document.getElementById('systemTable').innerHTML = `
+        <tr><td>Claude Model</td><td>${esc(data.claude_model)}</td></tr>
+        <tr><td>Database Path</td><td>${esc(data.db_path)}</td></tr>
+        <tr><td>Log Level</td><td>${esc(data.log_level)}</td></tr>
+      `;
+    } catch (err) {
+      showToast('Failed to load settings: ' + err.message, 'error');
+    }
+  });
+</script>
+{% endblock %}
